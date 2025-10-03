@@ -1,9 +1,9 @@
-// src/components/Signup.jsx
 import React, { useState } from "react";
 import {
   createUserWithEmailAndPassword,
   GoogleAuthProvider,
   signInWithPopup,
+  updateProfile,
 } from "firebase/auth";
 import { auth } from "../firebase";
 import { toast } from "react-toastify";
@@ -12,6 +12,7 @@ import { useNavigate } from "react-router-dom";
 export default function Signup() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [fullName, setFullName] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
@@ -28,16 +29,22 @@ export default function Signup() {
     }
   };
 
-  // 🔹 Email/Password orqali ro‘yxatdan o‘tish
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
     try {
-      await createUserWithEmailAndPassword(auth, email, password);
+      const userCred = await createUserWithEmailAndPassword(auth, email, password);
+
+      if (fullName.trim()) {
+        await updateProfile(userCred.user, {
+          displayName: fullName,
+        });
+      }
+
       toast.success("Ro'yxatdan muvaffaqiyatli o'tdingiz!");
       setEmail("");
       setPassword("");
-      // 🔹 Endi login sahifaga emas, to‘g‘ridan-to‘g‘ri asosiy sahifaga o‘tkazamiz
+      setFullName("");
       navigate("/");
     } catch (err) {
       const msg = errorMessageFromCode(err.code || err.message);
@@ -48,7 +55,6 @@ export default function Signup() {
     }
   };
 
-  // 🔹 Google orqali ro‘yxatdan o‘tish
   const handleGoogleSignup = async () => {
     const provider = new GoogleAuthProvider();
     try {
@@ -69,8 +75,16 @@ export default function Signup() {
           Ro'yxatdan o'tish
         </h2>
 
-        {/* 🔹 Form */}
         <form onSubmit={handleSubmit} className="space-y-5">
+          <input
+            type="text"
+            required
+            placeholder="Ism Familiya"
+            value={fullName}
+            onChange={(e) => setFullName(e.target.value)}
+            className="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 text-white focus:ring-2 focus:ring-blue-500 outline-none"
+          />
+
           <input
             type="email"
             required

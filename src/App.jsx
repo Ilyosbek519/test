@@ -1,4 +1,3 @@
-// src/App.jsx
 import React from "react";
 import {
   BrowserRouter as Router,
@@ -25,14 +24,11 @@ function App() {
     <AuthProvider>
       <Router>
         <Routes>
-          {/* Default: login sahifaga yo‘naltirish */}
           <Route path="/" element={<Navigate to="/login" />} />
 
-          {/* Auth sahifalar */}
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
 
-          {/* Protected sahifalar */}
           <Route
             path="/home"
             element={
@@ -79,12 +75,10 @@ function App() {
             }
           />
 
-          {/* Not found sahifa uchun fallback */}
           <Route path="*" element={<Navigate to="/login" />} />
         </Routes>
       </Router>
 
-      {/* Global toast notifications */}
       <ToastContainer
         position="top-right"
         autoClose={3500}

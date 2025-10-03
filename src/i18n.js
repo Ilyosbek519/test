@@ -22,7 +22,6 @@ i18n.use(initReactI18next).init({
         it_desc:
           "O‘zbekistonda IT sohasi tez rivojlanmoqda. Yoshlar dasturlash, sun’iy intellekt va startaplar bilan shug‘ullanishmoqda.",
 
-        // 📰 News
         news_title: "📰 Yangiliklar",
 
         news_title_1: "Prezident nutqi",
@@ -90,7 +89,6 @@ i18n.use(initReactI18next).init({
         it_desc:
           "The IT sector in Uzbekistan is rapidly developing. Young people are engaged in programming, artificial intelligence, and startups.",
 
-        // 📰 News
         news_title: "📰 News",
 
         news_title_1: "President's Speech",
@@ -137,6 +135,7 @@ i18n.use(initReactI18next).init({
 
         news_title_15: "Local News",
         news_desc_15: "Regional projects are being implemented.",
+        Komentari:Comment
       },
     },
     ru: {
@@ -158,7 +157,6 @@ i18n.use(initReactI18next).init({
         it_desc:
           "IT-сфера в Узбекистане стремительно развивается. Молодёжь занимается программированием, искусственным интеллектом и стартапами.",
 
-        // 📰 News
         news_title: "📰 Новости",
 
         news_title_1: "Речь Президента",

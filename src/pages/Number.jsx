@@ -9,7 +9,6 @@ const Number = () => {
           🔢 Contact Info
         </h1>
 
-        {/* Phone */}
         <div className="flex items-center gap-3 bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition mb-4">
           <Phone className="text-blue-400" size={22} />
           <a
@@ -20,7 +19,6 @@ const Number = () => {
           </a>
         </div>
 
-        {/* Telegram */}
         <div className="flex items-center gap-3 bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition mb-4">
           <Send className="text-sky-400" size={22} />
           <a
@@ -33,7 +31,6 @@ const Number = () => {
           </a>
         </div>
 
-        {/* Instagram */}
         <div className="flex items-center gap-3 bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition">
           <Instagram className="text-pink-500" size={22} />
           <a

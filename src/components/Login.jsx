@@ -1,4 +1,3 @@
-// src/components/Login.jsx
 import React, { useState } from "react";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase";
@@ -32,7 +31,6 @@ export default function Login() {
       toast.success("Tizimga muvaffaqiyatli kirdingiz!");
       setEmail("");
       setPassword("");
-      // login muvaffaqiyatli bo‘lsa, mavjud sahifaga yo‘naltiramiz
       navigate("/home");
     } catch (err) {
       const msg = errorMessageFromCode(err.code || err.message);

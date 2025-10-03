@@ -19,7 +19,8 @@ export function AuthProvider({ children }) {
 
   const value = {
     user,
-    isAuthenticated: !!user, // 🔥 bu joyni qo‘shdik
+    isAuthenticated: !!user,
+    isAdmin: user?.email === "admin@gmail.com",
   };
 
   return (
